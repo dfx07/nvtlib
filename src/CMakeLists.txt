@@ -46,6 +46,10 @@ target_include_directories(vntlib
 
 target_link_libraries(vntlib PRIVATE glm::glm)
 
+if(WIN32)
+    target_link_libraries(vntlib PRIVATE ws2_32 secur32)
+endif()
+
 target_compile_features(vntlib PUBLIC cxx_std_14)
 
 target_compile_definitions(vntlib

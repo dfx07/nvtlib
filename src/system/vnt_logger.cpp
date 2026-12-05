@@ -120,46 +120,46 @@ void EventLogger::AddMessage(EventRecord::RecordType type, const char* module, c
 	m_condvar.notify_one();
 }
 
-void EventLogger::PushTraceMessage(const bool bPush, const char* module, const char* mes, ...)
+void EventLogger::Trace(const bool bPush, const char* module, const char* mes, ...)
 {
 	if (bPush)
 		return;
 
-	char buffer[nLogMax];
+	char buffer[s_nLogMax];
 
 	va_list args;
 	va_start(args, mes);
-	vsnprintf(buffer, nLogMax, mes, args);
+	vsnprintf(buffer, s_nLogMax, mes, args);
 	va_end(args);
 
 	AddMessage(EventRecord::RecordType::Info, module, buffer);
 }
 
-void EventLogger::PushErrorMessage(const bool bPush, const char* module, const char* mes, ...)
+void EventLogger::Error(const bool bPush, const char* module, const char* mes, ...)
 {
 	if (bPush)
 		return;
 
-	char buffer[nLogMax];
+	char buffer[s_nLogMax];
 
 	va_list args;
 	va_start(args, mes);
-	vsnprintf(buffer, nLogMax, mes, args);
+	vsnprintf(buffer, s_nLogMax, mes, args);
 	va_end(args);
 
 	AddMessage(EventRecord::RecordType::Error, module, buffer);
 }
 
-void EventLogger::PushWarnMessage(const bool bPush, const char* module, const char* mes, ...)
+void EventLogger::Warn(const bool bPush, const char* module, const char* mes, ...)
 {
 	if (bPush)
 		return;
 
-	char buffer[nLogMax];
+	char buffer[s_nLogMax];
 
 	va_list args;
 	va_start(args, mes);
-	vsnprintf(buffer, nLogMax, mes, args);
+	vsnprintf(buffer, s_nLogMax, mes, args);
 	va_end(args);
 
 	AddMessage(EventRecord::RecordType::Warn, module, buffer);

@@ -419,7 +419,7 @@ private:
 
 class VNTLIB_API EventLogger
 {
-	static constexpr const int nLogMax = 1024;
+	static constexpr const int s_nLogMax = 1024;
 
 public:
 	EventLogger();
@@ -436,11 +436,11 @@ protected:
 	void AddMessage(EventRecord::RecordType type, const char* module, const char* mes);
 
 public:
-	void PushTraceMessage(const bool bPush, const char* module, const char* mes, ...);
+	void Trace(const bool bPush, const char* module, const char* mes, ...);
 
-	void PushErrorMessage(const bool bPush, const char* module, const char* mes, ...);
+	void Error(const bool bPush, const char* module, const char* mes, ...);
 
-	void PushWarnMessage(const bool bPush, const char* module, const char* mes, ...);
+	void Warn(const bool bPush, const char* module, const char* mes, ...);
 
 	void SetLogFolder(const std::wstring& folder);
 
